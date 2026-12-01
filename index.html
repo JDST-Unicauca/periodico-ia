@@ -1,23 +1,43 @@
 <!doctype html><html lang="es" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Periódico de IA y ciencia</title><style>
-:root{--bg:#0f1218;--card:#181c25;--tx:#e6e9ef;--mut:#9aa3b2;--ac:#6ea8fe;--bd:#2a3140;--chip:#222836}
-:root[data-theme=light]{--bg:#f6f7fa;--card:#fff;--tx:#1b1f29;--mut:#5a6475;--ac:#1d5fd1;--bd:#d9deea;--chip:#eef1f7}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-.w{max-width:860px;margin:0 auto;padding:16px}a{color:var(--ac)}
-header{padding:20px 0 8px}h1{margin:0 0 4px;font-size:1.7rem}.mut{color:var(--mut);font-size:.92rem}
-.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
-button,input{font:inherit}button.t,.chip{background:var(--chip);color:var(--tx);border:1px solid var(--bd);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:.9rem}
-.chip[aria-pressed=true]{background:var(--ac);color:#fff;border-color:var(--ac)}
-.box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin:14px 0}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}input[type=search]{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin:14px 0}.card h2{font-size:1.2rem;margin:.2rem 0 .4rem;line-height:1.3}
-.tag{display:inline-block;background:var(--chip);border:1px solid var(--bd);border-radius:6px;padding:1px 8px;font-size:.78rem;margin:0 4px 4px 0}.why{border-left:3px solid var(--ac);padding-left:10px}
-details{margin-top:10px;border-top:1px dashed var(--bd);padding-top:8px}summary{cursor:pointer;color:var(--ac);font-weight:600}
-nav ol,.hl{padding-left:20px;margin:6px 0}nav li{margin:2px 0}.hid{display:none}.src{font-size:.92rem}
-@media(max-width:520px){body{font-size:16px}h1{font-size:1.4rem}}
-</style></head><body><div class="w">
-<div class="top"><span></span><button class="t" id="tema" type="button">Tema claro/oscuro</button></div>
-<header><h1>Periódico de IA y ciencia</h1><div class="mut">Para James · IA y avances científicos y de ingeniería</div></header>
-<section class="box"><div class="mut">Última edición</div><h2 style="margin:.2rem 0"><a href="ediciones/2026-12-01.html">Edición del 2026-12-01</a></h2><div class="mut">Período: 27 nov a 1 dic 2026 · 14 noticias</div><ol class="hl"><li>Waymo retira de las autopistas a sus robotaxis tras dos llamados a revisión que cubren 4,488 vehículos</li><li>NVIDIA presenta GR00T 2 y Nemotron 4: modelos abiertos para robots y agentes empresariales</li><li>IA lee láminas de patología rutinarias para predecir qué pacientes con cáncer de ovario responden a inhibidores de PARP</li><li>EE. UU. cierra el vacío legal que permitía a empresas chinas alquilar chips de NVIDIA en centros de datos del extranjero</li></ol></section>
-<section class="box"><b>Todas las ediciones</b><ul><li><a href="ediciones/2026-12-01.html">2026-12-01</a> (14 noticias)</li></ul></section>
+:root{--bg:#12141a;--paper:#171a21;--tx:#ebe8e1;--mut:#a39f95;--ac:#e0b45a;--bd:#33363f;--chip:#1f232c;--rule:#ebe8e1}
+:root[data-theme=light]{--bg:#e9e5da;--paper:#fbf8f1;--tx:#1d1b17;--mut:#6b655a;--ac:#8a1c1c;--bd:#cfc8b8;--chip:#f0ebdf;--rule:#1d1b17}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--tx);font:18px/1.65 Georgia,'Times New Roman',serif}
+.sans,button,input,.tag,.mut,.side{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--ac)}.w{max-width:1120px;margin:0 auto;padding:12px 16px 40px;background:var(--paper);min-height:100vh;border-left:1px solid var(--bd);border-right:1px solid var(--bd)}
+.bar{display:flex;justify-content:space-between;align-items:center;font-size:.85rem;gap:8px;flex-wrap:wrap}
+.mast{text-align:center;border-top:4px double var(--rule);border-bottom:1px solid var(--rule);margin:10px 0 18px;padding:10px 0 8px}
+.mast h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(2rem,6vw,3.6rem);margin:0;letter-spacing:.5px;line-height:1.1}
+.dateline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;border-top:1px solid var(--rule);margin-top:8px;padding-top:6px;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.mut{color:var(--mut);font-size:.9rem}
+button.t,.chip{background:var(--chip);color:var(--tx);border:1px solid var(--bd);border-radius:4px;padding:5px 10px;cursor:pointer;font-size:.82rem}
+.chip[aria-pressed=true]{background:var(--ac);color:#111;border-color:var(--ac);font-weight:600}
+:root[data-theme=light] .chip[aria-pressed=true]{color:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:28px;align-items:start}
+main{min-width:0;order:1}.side{order:2;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;border-left:1px solid var(--bd);padding-left:16px;font-size:.88rem}
+.side h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;margin:14px 0 6px;color:var(--mut);border-bottom:1px solid var(--bd);padding-bottom:3px}
+.side h3:first-child{margin-top:0}.chips{display:flex;flex-wrap:wrap;gap:5px}
+input[type=search]{width:100%;padding:8px 10px;border-radius:4px;border:1px solid var(--bd);background:var(--chip);color:var(--tx);font-size:.9rem}
+.side ol{padding-left:18px;margin:4px 0}.side li{margin:5px 0;line-height:1.3}.side a{text-decoration:none;color:var(--tx)}.side a:hover,.side a.on{color:var(--ac)}
+.toc a.on{font-weight:700}
+.front{border-bottom:3px double var(--rule);padding-bottom:12px;margin-bottom:8px}
+.front h2{font-family:'Playfair Display',Georgia,serif;font-size:1.5rem;margin:0 0 6px;border-bottom:1px solid var(--rule);padding-bottom:4px}
+.front ol{padding-left:22px;margin:6px 0}.front li{margin:6px 0;font-size:1.05rem}
+.card{border-bottom:1px solid var(--bd);padding:16px 0}.card h2{font-family:'Playfair Display',Georgia,serif;font-size:1.55rem;line-height:1.2;margin:.3rem 0 .4rem}
+.tag{display:inline-block;border:1px solid var(--ac);color:var(--ac);border-radius:3px;padding:0 7px;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;margin:0 5px 4px 0}
+.tag.tp{border-color:var(--mut);color:var(--mut)}
+.why{border-left:3px solid var(--ac);padding-left:12px;font-style:italic}
+details{margin-top:10px;background:var(--chip);border:1px solid var(--bd);border-radius:4px;padding:8px 12px}summary{cursor:pointer;color:var(--ac);font-weight:700;font-family:system-ui,sans-serif;font-size:.92rem}
+.src{font-size:.88rem;font-family:system-ui,sans-serif}.hid{display:none}.foot{font-size:.85rem;color:var(--mut);border-top:1px solid var(--rule);padding-top:10px}
+.fab{display:none}
+@media(max-width:900px){body{font-size:17px}.layout{display:block}
+ .side{position:fixed;inset:0 0 0 auto;width:min(86vw,330px);max-height:none;background:var(--paper);border-left:1px solid var(--rule);padding:14px;transform:translateX(100%);transition:transform .2s;z-index:20;box-shadow:-6px 0 24px #0008}
+ .side.open{transform:none}.fab{display:block;position:fixed;right:12px;bottom:12px;z-index:30;background:var(--ac);color:#111;border:0;border-radius:999px;padding:12px 16px;font:600 .9rem system-ui;box-shadow:0 2px 10px #0006}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.side{transition:none}}
+</style></head><body><div class="w" style="max-width:860px">
+<div class="bar"><span></span><button class="t tema" type="button">Tema claro/oscuro</button></div>
+<header class="mast"><h1>Periódico de IA y ciencia</h1><div class="dateline"><span>Para James</span><span>IA y avances de ciencia e ingeniería</span></div></header>
+<section class="front"><div class="mut">Última edición</div><h2><a href="ediciones/2026-12-01.html">Edición del 2026-12-01</a></h2><div class="mut">Período: 27 nov a 1 dic 2026 · 14 noticias</div><ol><li>Waymo retira de las autopistas a sus robotaxis tras dos llamados a revisión que cubren 4,488 vehículos</li><li>NVIDIA presenta GR00T 2 y Nemotron 4: modelos abiertos para robots y agentes empresariales</li><li>IA lee láminas de patología rutinarias para predecir qué pacientes con cáncer de ovario responden a inhibidores de PARP</li><li>EE. UU. cierra el vacío legal que permitía a empresas chinas alquilar chips de NVIDIA en centros de datos del extranjero</li></ol></section>
+<section><h2 style="font-family:Georgia,serif">Todas las ediciones</h2><ul><li><a href="ediciones/2026-12-01.html">2026-12-01</a> (14 noticias)</li></ul></section>
 </div><script>const th=document.documentElement;try{const s=localStorage.getItem('tema');if(s)th.dataset.theme=s}catch(e){}
-document.getElementById('tema').onclick=()=>{const n=th.dataset.theme==='light'?'dark':'light';th.dataset.theme=n;try{localStorage.setItem('tema',n)}catch(e){}};</script></body></html>
+document.querySelectorAll('.tema').forEach(b=>b.onclick=()=>{const n=th.dataset.theme==='light'?'dark':'light';th.dataset.theme=n;try{localStorage.setItem('tema',n)}catch(e){}});</script></body></html>
